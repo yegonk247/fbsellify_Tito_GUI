@@ -1,0 +1,62 @@
+{
+  "pagination": {
+    "mode": "next_button",
+    "next_selector": "a.page-numbers.next, .pagination a.next, a.next",
+    "next_disabled_selector": "a.page-numbers.next.disabled, .pagination .next.disabled",
+    "start_page": 1
+  },
+  "list": {
+    "card": "div.dws-vehicle-item-container, div.vehicle-col",
+    "link_in_card": ".vehicle-title-container a"
+  },
+  "detail": {
+    "title": "h1.dws-section-heading-title, h1.vehicle-title, h1.page-title",
+    "price": [
+      { "css": ".discounted-price, .vehicle-price, .price" }
+    ],
+    "price_attr": [
+      { "css_attr": { "selector": "meta[property='product:price:amount']", "attr": "content" } },
+      { "css_attr": { "selector": "meta[property='og:price:amount']", "attr": "content" } }
+    ],
+    "description": "#vehicle-description, .dws-seller-notes",
+    "fields_by_label": {
+      "Year": "year",
+      "Make/Model": "make_model",
+      "Engine": "engine",
+      "Transmission": "transmission",
+      "Drivetrain": "drivetrain",
+      "Mileage": "mileage",
+      "Exterior Color": "exterior_color",
+      "Interior": "interior_color",
+      "VIN": "vin",
+      "Doors": "doors",
+      "Fuel Type": "fuel_type",
+      "Body Type": "body_type",
+      "Stock #": "stock_number",
+      "Bed Length": "bed_length",
+      "Cab": "cab"
+    },
+    "jsonld": {
+      "selector": "script#dws-vdp-schema",
+      "map": {
+        "makesOffer.itemOffered.vehicleIdentificationNumber": "vin",
+        "makesOffer.itemOffered.vehicleEngine": "engine",
+        "makesOffer.itemOffered.vehicleTransmission": "transmission",
+        "makesOffer.itemOffered.color": "exterior_color",
+        "makesOffer.itemOffered.vehicleInteriorColor": "interior_color",
+        "makesOffer.itemOffered.numberOfDoors": "doors",
+        "makesOffer.itemOffered.bodyType": "body_type",
+        "makesOffer.itemOffered.fuelType": "fuel_type",
+        "makesOffer.priceSpecification.price": "price"
+      }
+    },
+    "image": {
+      "selector": "img.vehicle-image, .vehicle-gallery img, .dws-img-with-popup",
+      "src_attrs": ["data-base-img-url", "data-src", "src", "srcset"],
+      "prefer_widths": [
+        ["/320/240/", "/1024/768/"],
+        ["/640/480/", "/1024/768/"]
+      ]
+    }
+  }
+}
